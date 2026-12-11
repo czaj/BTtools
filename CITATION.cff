@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: Cite the software and report the release or Git commit used. Cite the applicable methodological sources
+  listed in the README.
+type: software
+title: 'BTtools: transfer errors and equivalence testing for benefit transfer in MATLAB'
+authors:
+- family-names: Czajkowski
+  given-names: Mikołaj
+  orcid: https://orcid.org/0000-0001-5118-2308
+repository-code: https://github.com/czaj/BTtools
+url: https://github.com/czaj/BTtools
+references:
+- type: article
+  authors:
+  - family-names: Czajkowski
+    given-names: Mikołaj
+  - family-names: Ščasný
+    given-names: Milan
+  title: Study on benefit transfer in an international setting. How to improve welfare estimates in the case
+    of the countries' income heterogeneity?
+  doi: 10.1016/j.ecolecon.2010.07.008
+  journal: Ecological Economics
+  year: 2010
+- type: article
+  authors:
+  - family-names: Czajkowski
+    given-names: Mikołaj
+  - family-names: Ahtiainen
+    given-names: Heini
+  - family-names: Artell
+    given-names: Janne
+  - family-names: Meyerhoff
+    given-names: Jürgen
+  title: 'Choosing a Functional Form for an International Benefit Transfer: Evidence from a Nine-country Valuation
+    Experiment'
+  doi: 10.1016/j.ecolecon.2017.01.005
+  journal: Ecological Economics
+  year: 2017
+license: CC-BY-4.0

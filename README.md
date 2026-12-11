@@ -16,7 +16,7 @@ WTP_transferred = WTP_study*(INC_transferred_country/INC_study_country)^elastici
 These functions could be particularly useful for Benefit Transfer (Czajkowski and Ščasný, 2010; Ahtiainen, Artell, Czajkowski and Meyerhoff, forthcoming). See the supplementary materials for Ahtiainen, Artell, Czajkowski and Meyerhoff, (forthcoming) or BT_demo for illustration. 
 
 #
-The codes are published under a Creative Commons Attribution 4.0 License. This means that you are free to use, share, or modify these codes for any purpose, even commercially. What we ask in return is that you acknowledge the source of the codes or reference one of our papers (see czaj.org/research for details).
+The codes are published under a Creative Commons Attribution 4.0 License. This means that you are free to use, share, or modify these codes for any purpose, even commercially. See the citation guidance in this README for the software and the methods you used.
 
 We provide these codes for two reasons:
 - Evolution - feel free to study, apply, extend, and build upon what we have accomplished.
@@ -27,3 +27,13 @@ The codes come with no warranty – we try to make them error free and as resear
 You may want to begin by adding the DCE and Tools folders to your Matlab pats and checking out the DCE_demo folder or refer to http://czaj.org/research/supplementary-materials for software codes that accompany our papers. 
 
 We gratefully acknowledge the help of (in alphabetical order and in addition to registered GitHub contributors): Danny Campbell, Richard Carson, Marek Giergiczny, William Greene, Arnie Hole, Klaus Moeltner, Nada Wasi, Maciej Wilamowski, and Kenneth Train, whose examples, comments or suggestions we followed when working on these codes.
+
+## How to cite
+
+Mikołaj Czajkowski. *BTtools: transfer errors and equivalence testing for benefit transfer in MATLAB*. GitHub, [czaj/BTtools](https://github.com/czaj/BTtools). Include the release tag or the commit permalink for the version used.
+
+- **Income adjustment in international benefit transfer.** Czajkowski & Ščasný (2010). [Study on benefit transfer in an international setting. How to improve welfare estimates in the case of the countries' income heterogeneity?](https://doi.org/10.1016/j.ecolecon.2010.07.008).
+
+- **Comparing functional forms and transfer performance across countries.** Czajkowski et al. (2017). [Choosing a Functional Form for an International Benefit Transfer: Evidence from a Nine-country Valuation Experiment](https://doi.org/10.1016/j.ecolecon.2017.01.005).
+
+For the equivalence criterion in `MTL` and `MTLMatrix`, cite Kristofersson & Navrud (2005), *Validity tests of benefit transfer – are we performing the wrong tests?* For the empirical convolution comparison, cite Poe, Giraud & Loomis (2005), *Computational methods for measuring the difference of empirical distributions*. `TEMatrix` reports the relative transfer error for each pair of values.
