@@ -1,0 +1,41 @@
+{
+  "title": "BTtools: transfer errors and equivalence testing for benefit transfer in MATLAB",
+  "upload_type": "software",
+  "description": "<p>MATLAB functions for benefit transfer: matrices of relative transfer errors (with income adjustment), and minimum tolerance levels for equivalence of willingness-to-pay distributions (two one-sided z tests or convolutions).</p><p>Please cite the software (with the version used) and the methodological sources listed in the README.</p>",
+  "creators": [
+    {
+      "name": "Czajkowski, Mikołaj",
+      "affiliation": "University of Warsaw",
+      "orcid": "0000-0001-5118-2308"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "benefit transfer",
+    "transfer error",
+    "equivalence testing",
+    "willingness to pay",
+    "MATLAB"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.ecolecon.2010.07.008",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.ecolecon.2017.01.005",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ],
+  "communities": [
+    {
+      "identifier": "czaj"
+    }
+  ]
+}
