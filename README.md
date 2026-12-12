@@ -1,4 +1,7 @@
 # TEMatrix (Transfer Error Matrix)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133488.svg)](https://doi.org/10.5281/zenodo.25133488)
+
 Calculate relative transfer errors (element-wise operation to two arrays with implicit expansion enabled), according to:
 TE = (WTP_transferred - WTP_observed) ./ WTP_observed
 where transfered values can be income adjusted, according to a specified (fixed) income elasticity:
@@ -30,7 +33,7 @@ We gratefully acknowledge the help of (in alphabetical order and in addition to 
 
 ## How to cite
 
-Mikołaj Czajkowski. *BTtools: transfer errors and equivalence testing for benefit transfer in MATLAB*. GitHub, [czaj/BTtools](https://github.com/czaj/BTtools). Include the release tag or the commit permalink for the version used.
+Mikołaj Czajkowski. *BTtools: transfer errors and equivalence testing for benefit transfer in MATLAB*. Zenodo, [doi:10.5281/zenodo.25133488](https://doi.org/10.5281/zenodo.25133488). Source code: [czaj/BTtools](https://github.com/czaj/BTtools). This DOI covers all versions and resolves to the latest one; the DOI of each release is listed on its Zenodo page. Cite the release you used, or give the commit permalink if you used code between releases.
 
 - **Income adjustment in international benefit transfer.** Czajkowski & Ščasný (2010). [Study on benefit transfer in an international setting. How to improve welfare estimates in the case of the countries' income heterogeneity?](https://doi.org/10.1016/j.ecolecon.2010.07.008).
 
