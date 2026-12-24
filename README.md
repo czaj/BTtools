@@ -39,7 +39,7 @@ Equivalence is defined in accordance with Kristofersson and Navrud (2005). The o
 
 | argument | meaning |
 |---|---|
-| `M` | the two means, `[transferred observed]`; the observed mean must be positive, `NaN` or `Inf` in `M` or `E` stops with an error |
+| `M` | the two means, `[transferred observed]`; the observed mean must be positive; `NaN` or `Inf` in the means or the variances stops with an error |
 | `E` | their 2-by-2 covariance matrix; for two independent estimates `diag([se1 se2].^2)` |
 | `mtl0` | starting value (default: the absolute relative transfer error) |
 | `TOSC` | 0 (default): z-tests, solved with `fmincon`; 1: convolutions tests |
@@ -74,7 +74,7 @@ Calculate Minimum Tolerance Levels (element-wise operation to two arrays with im
 | `MTLMatrix(v1,s1,v2,s2,INCmtx,el)` | with a matrix of income ratios |
 | `MTLMatrix(v1,s1,v2,s2,INC1,INC2,el)` | with the incomes of the study sites and of the policy sites |
 
-Rows and columns are as in `TEMatrix`. The income adjustment multiplies the transferred value and its standard error by the same factor. The z-tests are used.
+Rows and columns are as in `TEMatrix`. The income adjustment multiplies the transferred value and its standard error by the same factor. The z-tests are used. Every observed value must be positive: one that is not stops the whole call (`MTL:nonPositiveMean`).
 
 ## Requirements
 

@@ -87,6 +87,7 @@ end
 %% NaN or Inf in the inputs and a negative step (the search of the convolutions test would not end)
 assert(strcmp(errid(@() MTL([NaN 30],Ex)),'MTL:notFinite'),'MTL with a NaN mean');
 assert(strcmp(errid(@() MTL([34 30],[NaN 0; 0 4])),'MTL:notFinite'),'MTL with a NaN variance');
+assert(abs(quiet(@() MTL(Mx,[Ex(1,1) NaN; NaN Ex(2,2)])) - m0) < 1e-6,'the z-tests do not need the covariance: it may be NaN (not known)');
 assert(abs(quiet(@() MTL(Mx,Ex,NaN)) - m0) < 1e-6,'MTL: a NaN starting value is replaced by the default one');
 mn = quiet(@() MTL(Mx,Ex,NaN,1,no,delta));
 assert(eq(mn) && ~eq(mn - delta),'TOSC from the default starting value: smallest equivalent value on the grid');

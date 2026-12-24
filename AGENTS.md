@@ -25,7 +25,7 @@ MATLAB functions for benefit transfer: relative transfer errors (`TEMatrix`) and
 - `TE(i,j) = (V1(i)*(INC2(j)/INC1(i))^el - V2(j))/V2(j)`: value of site `i` (row, transferred from) used for site `j` (column, observed), as a signed share of the observed value. Not in percent, not in absolute value.
 - `MTL` is the smallest tolerance `t` for which the hypothesis `abs(transferred - observed) >= t*observed` is rejected by both one-sided tests at the 5% level. With the z-tests it equals `(abs(m1 - m2) + norminv(0.95)*sqrt(s1^2 + s2^2))/m2`; use this closed form to check a result.
 - The two values are treated as independent: the covariance `E(1,2)` does not enter.
-- With exactly equal means and no starting value the z-tests version of `MTL` returns 0 (the diagonal of `MTLMatrix(v1,s1)`); this is a convention for a transfer of a site to itself, not the tolerance implied by the formula. The observed mean `M(2)` must be positive (`MTL:nonPositiveMean` otherwise), `M` and `E` free of `NaN` and `Inf` (`MTL:notFinite`) and the step `delta` positive (`MTL:delta`): with such inputs the convolutions search would never end.
+- With exactly equal means and no starting value the z-tests version of `MTL` returns 0 (the diagonal of `MTLMatrix(v1,s1)`); this is a convention for a transfer of a site to itself, not the tolerance implied by the formula. The observed mean `M(2)` must be positive (`MTL:nonPositiveMean` otherwise), the means and the variances free of `NaN` and `Inf` (`MTL:notFinite`) and the step `delta` positive (`MTL:delta`): without these errors the convolutions search would never end.
 
 ## Conventions of the owner
 

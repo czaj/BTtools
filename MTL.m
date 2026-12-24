@@ -35,9 +35,10 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 % OUTPUT:  mtl - minimum tolerance level, as a share of the observed mean M(2)
 %          x - mtl/mtl0
 %
-%          The observed mean M(2) must be positive, M and E finite and
-%          delta positive (errors otherwise); a starting value that is
-%          not a positive finite number is replaced by the default one.
+%          The observed mean M(2) must be positive, the means and the
+%          variances finite and delta positive (errors otherwise); a
+%          starting value that is not a positive finite number is replaced
+%          by the default one.
 %
 % NOTE:    the seed of the global random number stream is reset on every
 %          call (rng(179424673)), so that the draws are the same each time
@@ -80,8 +81,8 @@ end
 if M(2) <= 0 % the tolerance is a share of the observed mean
     error('MTL:nonPositiveMean','The observed mean M(2) must be positive: the tolerance level is expressed as a share of it')
 end
-if ~all(isfinite(M(:))) || ~all(isfinite(E(:))) % with NaN or Inf the search of the convolutions test would not end
-    error('MTL:notFinite','The means M and the covariance matrix E must be finite numbers (no NaN or Inf)')
+if ~all(isfinite(M(:))) || ~all(isfinite(diag(E))) % with NaN or Inf the search of the convolutions test would not end
+    error('MTL:notFinite','The means M and the variances E(1,1), E(2,2) must be finite numbers (no NaN or Inf)')
 end
 if nargin < 7
     OptimOpt = optimoptions('fmincon');
