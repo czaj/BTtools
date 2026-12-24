@@ -202,6 +202,8 @@ elseif TOSC == 1
 
     end
     
+    x = mtl/mtl0; % so that mtl = mtl0*x, as with the constrained optimization
+    
 end    
 
 % set results format
