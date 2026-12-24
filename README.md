@@ -54,7 +54,7 @@ The null hypothesis is that the two values differ by at least the tolerance, `ab
 Things to know:
 
 - The two values are treated as independent; the covariance `E(1,2)` does not enter either test.
-- With exactly equal means the z-tests version returns 0 (the starting value, the transfer error, is 0 and scales the search).
+- With exactly equal means and no starting value the z-tests version returns 0 (the default starting value, the transfer error, is 0 and scales the search). This is what puts zeros on the diagonal of `MTLMatrix(v1,s1)`; with a positive `mtl0` the result is the closed form above.
 - The convolutions search stops at the first value on the other side of the 5% boundary: started below the minimum tolerance level it returns the smallest equivalent value on the grid of step `delta`; started above it, the value one step below.
 - Every call resets the global random number stream (`rng(179424673)`), so that the draws are the same each time, and sets the display format to `short g`, `compact`.
 - A call prints about 50 lines (diagnostics and iterations of `fmincon`).
