@@ -99,7 +99,7 @@ elseif ~isvector(V1) && ~isvector(V2)
     end
 end
 
-if exist('INCmtx','var') && ~isempty(INCmtx) && (any(size(INCmtx) ~= [size(V1,1),size(V2,2)]))
+if exist('INCmtx','var') && ~isempty(INCmtx) && (any(size(INCmtx) ~= [size(V1,1),size(V2,2)])) && (any(size(INCmtx) ~= size(V1))) % the size of the result, or one ratio for each row (a column, with a column V1)
     error('INCmtx size not consistent with V1')
 end
 
@@ -121,6 +121,8 @@ if exist('INC2','var') && ~isempty(INC2)
         if size(INC2,2) ~= size(V2,2)
             if length(INC2) == size(V2,2)
                 INC2 = INC2(:)';
+            elseif all(size(INC2) == size(V2')) % V2 is a column (element by element), INC2 a row
+                INC2 = INC2';
             else
                 error('Values and Incomes matrix not consistent');
             end

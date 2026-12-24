@@ -123,6 +123,8 @@ if exist('INC2','var') && ~isempty(INC2)
         if size(INC2,2) ~= size(v2,2)
             if length(INC2) == size(v2,2)
                 INC2 = INC2(:)';
+            elseif all(size(INC2) == size(v2')) % v2 is a column (element by element), INC2 a row
+                INC2 = INC2';
             else
                 error('Values and Incomes matrix not consistent');
             end        

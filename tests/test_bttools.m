@@ -24,6 +24,12 @@ assert(same(TEMatrix(V1,V2,INC1,INC2,el),(V1.*F - V2)./V2,1e-12),'TEMatrix(V1,V2
 assert(same(TEMatrix(V1,V2,INC1',INC2',el),(V1.*F - V2)./V2,1e-12),'TEMatrix: income vectors in the other orientation');
 assert(same(TEMatrix(V1.*ones(1,3),ones(4,1).*V2,INC1,INC2,el),(V1.*F - V2)./V2,1e-12),'TEMatrix with matrices');
 assert(same(quiet(@() TEMatrix(V1',ones(4,1).*V2)),(V1 - V2)./V2,1e-12),'TEMatrix(row,matrix)');
+W2 = [30; 25; 40; 21];  T2 = [2; 1.5; 1.8; 0.9];  J2 = [22; 28; 40; 31];   % 4 observed sites, compared element by element
+Fe = (J2./INC1).^el;
+assert(same(TEMatrix(V1,W2,INC1,J2,el),(V1.*Fe - W2)./W2,1e-12),'TEMatrix element by element with incomes');
+assert(same(TEMatrix(V1,W2,INC1,J2',el),(V1.*Fe - W2)./W2,1e-12),'TEMatrix element by element: incomes of the observed sites as a row');
+assert(same(TEMatrix(V1,W2,INC1',J2',el),(V1.*Fe - W2)./W2,1e-12),'TEMatrix element by element: both income vectors as rows');
+assert(same(TEMatrix(V1,V2,25./INC1,el),(V1.*(25./INC1).^el - V2)./V2,1e-12),'TEMatrix(V1,V2,INCmtx,el) with one income ratio for each row');
 
 %% MTL, two one-sided z-tests
 z = norminv(0.95);
@@ -46,6 +52,7 @@ Mi = quiet(@() MTLMatrix(V1,S1,V2,S2,INC1,INC2,el));
 assert(same(Mi,closed(V1.*F,S1.*F,V2,S2),1e-6),'MTLMatrix with incomes');
 assert(same(quiet(@() MTLMatrix(V1,S1,V2,S2,INC2./INC1,el)),Mi,1e-12),'MTLMatrix with a matrix of income ratios');
 assert(same(quiet(@() MTLMatrix(V1,S1,V2,S2,INC1',INC2',el)),Mi,1e-12),'MTLMatrix: income vectors in the other orientation');
+assert(same(quiet(@() MTLMatrix(V1,S1,W2,T2,INC1,J2',el)),closed(V1.*Fe,S1.*Fe,W2,T2),1e-6),'MTLMatrix element by element: incomes of the observed sites as a row');
 Ms = quiet(@() MTLMatrix(V1,S1));
 off = ~eye(4); C = closed(V1,S1,V1',S1');
 assert(max(abs(Ms(off) - C(off))) < 1e-6,'MTLMatrix(v1,s1), transfers between different sites');
