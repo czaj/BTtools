@@ -53,6 +53,8 @@ assert(same(Mi,closed(V1.*F,S1.*F,V2,S2),1e-6),'MTLMatrix with incomes');
 assert(same(quiet(@() MTLMatrix(V1,S1,V2,S2,INC2./INC1,el)),Mi,1e-12),'MTLMatrix with a matrix of income ratios');
 assert(same(quiet(@() MTLMatrix(V1,S1,V2,S2,INC1',INC2',el)),Mi,1e-12),'MTLMatrix: income vectors in the other orientation');
 assert(same(quiet(@() MTLMatrix(V1,S1,W2,T2,INC1,J2',el)),closed(V1.*Fe,S1.*Fe,W2,T2),1e-6),'MTLMatrix element by element: incomes of the observed sites as a row');
+assert(same(quiet(@() MTLMatrix(34,1.6,W2,T2,20,J2',el)),closed(34*(J2/20).^el,1.6*(J2/20).^el,W2,T2),1e-6),'MTLMatrix: one value transferred to a column of sites');
+assert(same(quiet(@() MTLMatrix(V1,S1,30,2)),closed(V1,S1,30,2),1e-6),'MTLMatrix: a column of values transferred to one site');
 Ms = quiet(@() MTLMatrix(V1,S1));
 off = ~eye(4); C = closed(V1,S1,V1',S1');
 assert(max(abs(Ms(off) - C(off))) < 1e-6,'MTLMatrix(v1,s1), transfers between different sites');

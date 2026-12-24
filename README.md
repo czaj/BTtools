@@ -28,7 +28,7 @@ Rows (`i`) are the sites a value is transferred from, columns (`j`) the sites wh
 
     TE(i,j) = (V1(i)*(INC2(j)/INC1(i))^el - V2(j)) / V2(j)
 
-The error is signed and a share (0.25 is 25%). A column `V1` with a row `V2` gives the matrix of all pairs; two columns of the same length are compared element by element; matrices of the same size are accepted as well.
+The error is signed and a share (0.25 is 25%). A column `V1` with a row `V2` gives the matrix of all pairs; two columns of the same length are compared element by element; one value can be compared with a row or a column; matrices of the same size are accepted as well.
 
 ## MTL (Minimum Tolerance Level)
 

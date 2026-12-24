@@ -143,6 +143,18 @@ else
     INCmtx = INCmtx.^el;
 end
 
+if isscalar(v1) && ~isscalar(v2) % one value transferred to a column of sites
+    v1 = v1.*ones(size(v2));
+    s1 = s1.*ones(size(v2));
+elseif isscalar(v2) && ~isscalar(v1) % a column of values transferred to one site
+    v2 = v2.*ones(size(v1));
+    s2 = s2.*ones(size(v1));
+end
+if any(size(v1) ~= size(v2))
+    error('Vector / matrix sizes not consistent')
+end
+INCmtx = INCmtx.*ones(size(v1));
+
 MTLs = zeros(size(v1));
 for i = 1:size(v1,1)
     for j = 1:size(v2,2)
