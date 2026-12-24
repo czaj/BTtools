@@ -58,6 +58,9 @@ rng(179424673);
 if nargin < 2 % check no. of inputs
     error('Too few input arguments)')    
 end
+if iscolumn(M)
+    M = M'; % the means are used as a row vector
+end
 if nargin < 7
     OptimOpt = optimoptions('fmincon');
     OptimOpt.Algorithm = 'interior-point';
