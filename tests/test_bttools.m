@@ -65,6 +65,17 @@ eq = @(t) p(t) <= 0.05;                                      % equivalence at to
 assert(eq(m) ~= eq(m - delta) || eq(m) ~= eq(m + delta),'TOSC: the result is at the boundary of the equivalence region');
 assert(abs(m - m0) < 0.05,'TOSC close to TOSZ for normal distributions');
 assert(abs(x - m/m0) < 1e-12,'TOSC: second output');
+
+%% the observed mean must be positive (the search of the convolutions test would not end)
+for tosc = [0 1]
+    id = '';
+    try
+        quiet(@() MTL([5 -10],eye(2),0.1,tosc,200,1e-2));
+    catch problem
+        id = problem.identifier;
+    end
+    assert(strcmp(id,'MTL:nonPositiveMean'),'MTL with a non-positive observed mean');
+end
 end
 
 %% ------------------------------------------------------------------ helpers

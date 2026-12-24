@@ -35,6 +35,8 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 % OUTPUT:  mtl - minimum tolerance level, as a share of the observed mean M(2)
 %          x - mtl/mtl0
 %
+%          The observed mean M(2) must be positive.
+%
 % NOTE:    the seed of the global random number stream is reset on every
 %          call (rng(179424673)), so that the draws are the same each time
 % 
@@ -72,6 +74,9 @@ if nargin < 2 % check no. of inputs
 end
 if iscolumn(M)
     M = M'; % the means are used as a row vector
+end
+if M(2) <= 0 % the tolerance is a share of the observed mean
+    error('MTL:nonPositiveMean','The observed mean M(2) must be positive: the tolerance level is expressed as a share of it')
 end
 if nargin < 7
     OptimOpt = optimoptions('fmincon');
