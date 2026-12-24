@@ -65,6 +65,7 @@ elseif isvector(v1) && isvector(v2)
     if size(v1,2) > size(v1,1)
         cprintf(rgb('DarkOrange'), 'WARNING: Assuming v1 is a vertical vector \n')
         v1 = v1(:);
+        s1 = s1(:);
     end
     if size(v2,1) < size(v2,2)
         v1 = v1.*ones(size(v2));
@@ -107,8 +108,8 @@ end
 if exist('INC1','var') && ~isempty(INC1)
     if isvector(INC1)
         if size(INC1,1) ~= size(v1,1)
-            if all(size(INC1) == size(v1'))
-                INC1 = INC1';
+            if length(INC1) == size(v1,1)
+                INC1 = INC1(:);
             else
                 error('Values and Incomes vector sizes not consistent');
             end
@@ -120,8 +121,8 @@ end
 if exist('INC2','var') && ~isempty(INC2)
     if isvector(INC2)
         if size(INC2,2) ~= size(v2,2)
-            if all(size(INC2) == size(v2'))
-                INC2 = INC2';
+            if length(INC2) == size(v2,2)
+                INC2 = INC2(:)';
             else
                 error('Values and Incomes matrix not consistent');
             end        

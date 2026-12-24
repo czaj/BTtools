@@ -99,15 +99,15 @@ elseif ~isvector(V1) && ~isvector(V2)
     end
 end
 
-if exist('INCmtx','var') && ~isempty(INCmtx) && (any(size(INCmtx) ~= size(V1)))
+if exist('INCmtx','var') && ~isempty(INCmtx) && (any(size(INCmtx) ~= [size(V1,1),size(V2,2)]))
     error('INCmtx size not consistent with V1')
 end
 
 if exist('INC1','var') && ~isempty(INC1)
     if isvector(INC1)
         if size(INC1,1) ~= size(V1,1)
-            if all(size(INC1) == size(V1'))
-                INC1 = INC1';
+            if length(INC1) == size(V1,1)
+                INC1 = INC1(:);
             else
                 error('Values and Incomes vector sizes not consistent');
             end
@@ -119,8 +119,8 @@ end
 if exist('INC2','var') && ~isempty(INC2)
     if isvector(INC2)
         if size(INC2,2) ~= size(V2,2)
-            if all(size(INC2) == size(V2'))
-                INC2 = INC2';
+            if length(INC2) == size(V2,2)
+                INC2 = INC2(:)';
             else
                 error('Values and Incomes matrix not consistent');
             end
