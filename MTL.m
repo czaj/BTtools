@@ -28,7 +28,7 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 % 
 % LITERATURE:
 %
-%          - Kristofersson D, Navrud S (2005) Validity Tests of Benefit Transfer ñ 
+%          - Kristofersson D, Navrud S (2005) Validity Tests of Benefit Transfer ‚Äì 
 %            Are We Performing the Wrong Tests? Environmental and Resource Economics 
 %            30(3): 279-286
 %          - Poe, G. L., Giraud, K. L., and Loomis, J. B., 2005. Computational Methods 
@@ -40,7 +40,7 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 %          - Poe, G.L., Welsh, M.P., and Champ, P.A., 1997. Measuring the Difference 
 %            in Mean Willingness to Pay when Dichotomous Choice Contingent Valuation 
 %            Responses are Not Independent. Land economics, 73(2):255-267.
-%          - Czajkowski, M., and äËasn˝, M., 2010. Study on benefit transfer in an 
+%          - Czajkowski, M., and ≈†ƒçasn√Ω, M., 2010. Study on benefit transfer in an 
 %            international setting. How to improve welfare estimates in the case of 
 %            the countries' income heterogeneity? Ecological Economics, 
 %            69(12):2409-2416.
