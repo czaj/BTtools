@@ -21,7 +21,7 @@ where transfered values can be income adjusted, according to a specified (fixed)
 | `TEMatrix(V1)` | every value of the vector `V1` transferred to every other one |
 | `TEMatrix(V1,V2)` | `V1` (transferred from) against `V2` (observed) |
 | `TEMatrix(V1,INC1,el)` | as the first form, with incomes `INC1` and elasticity `el` |
-| `TEMatrix(V1,V2,INCmtx,el)` | income ratios given as a matrix, `INCmtx(i,j) = INC2(j)/INC1(i)` |
+| `TEMatrix(V1,V2,INCmtx,el)` | income ratios given as a matrix, `INCmtx(i,j) = INC2(j)/INC1(i)` (with a column `V1` also as a column, one ratio for each row) |
 | `TEMatrix(V1,V2,INC1,INC2,el)` | incomes of the study sites and of the policy sites |
 
 Rows (`i`) are the sites a value is transferred from, columns (`j`) the sites where it is observed:
@@ -39,11 +39,11 @@ Equivalence is defined in accordance with Kristofersson and Navrud (2005). The o
 
 | argument | meaning |
 |---|---|
-| `M` | the two means, `[transferred observed]`; the observed mean must be positive |
+| `M` | the two means, `[transferred observed]`; the observed mean must be positive, `NaN` or `Inf` in `M` or `E` stops with an error |
 | `E` | their 2-by-2 covariance matrix; for two independent estimates `diag([se1 se2].^2)` |
 | `mtl0` | starting value (default: the absolute relative transfer error) |
 | `TOSC` | 0 (default): z-tests, solved with `fmincon`; 1: convolutions tests |
-| `no`, `delta` | convolutions tests only: number of draws (default 1000) and step of the search (default 1e-6) |
+| `no`, `delta` | convolutions tests only: number of draws (default 1000) and step of the search (default 1e-6, must be positive) |
 | `optimopt` | z-tests only: your own options for `fmincon` |
 
 The null hypothesis is that the two values differ by at least the tolerance, `abs(WTP_transferred - WTP_observed) >= t*WTP_observed`. They are equivalent at tolerance `t` if both one-sided tests reject at the 5% level. `mtl` is the smallest such `t`, as a share of the observed value; `x` is `mtl/mtl0`.
@@ -57,8 +57,9 @@ Things to know:
 - With exactly equal means and no starting value the z-tests version returns 0 (the default starting value, the transfer error, is 0 and scales the search). This is what puts zeros on the diagonal of `MTLMatrix(v1,s1)`; with a positive `mtl0` the result is the closed form above.
 - The convolutions search stops at the first value on the other side of the 5% boundary: started below the minimum tolerance level it returns the smallest equivalent value on the grid of step `delta`; started above it, the value one step below.
 - Every call resets the global random number stream (`rng(179424673)`), so that the draws are the same each time, and sets the display format to `short g`, `compact`.
-- A call prints about 50 lines (diagnostics and iterations of `fmincon`).
-- The convolutions search is slow for many draws and a small step: 5 to 9 seconds per call with the settings of `BT_demo` (10,000 draws, step 0.0001, start at the z-test result).
+- A z-tests call prints about 40 lines (diagnostics and iterations of `fmincon`), a convolutions call 4.
+- The convolutions search is slow for many draws and a small step: every step compares all pairs of draws twice (about a third of a second with 10,000 draws), and the number of steps is the distance from the starting value to the result divided by `delta`. With the settings of `BT_demo` (10,000 draws, step 0.0001, start at the z-test result) the 72 calls need 8 to 132 steps, 3 to 46 seconds each (7 seconds in the median).
+- A starting value that is `NaN`, `Inf` or not positive is replaced by the default one.
 
 ## MTLMatrix (Minimum Tolerance Level Matrix)
 
