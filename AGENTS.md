@@ -7,7 +7,7 @@ MATLAB functions for benefit transfer: relative transfer errors (`TEMatrix`) and
 - `TEMatrix.m`: `TE = TEMatrix(V1,...)`, relative transfer errors, optionally with income adjustment. Needs no MATLAB toolbox (Tools only for its warnings).
 - `MTL.m`: `[mtl,x] = MTL(M,E,mtl0,TOSC,no,delta,optimopt)` for one pair of values. `TOSC = 0` (default): two one-sided z-tests, solved with `fmincon`; `TOSC = 1`: two one-sided convolutions tests on simulated draws.
 - `MTLMatrix.m`: `MTL` (z-tests) for every pair of two sets of values.
-- `BT_demo.m`, `BT_demo_data.mat`: nine countries, two programmes; the `.mat` file also holds the results obtained in 2016. `tests/`: `run_all_tests.m`, `test_bttools.m`.
+- `BT_demo.m`, `BT_demo_data.mat`: nine countries, two programmes; the `.mat` file also holds the results obtained in 2016. `tests/`: `run_BTtools_tests.m`, `test_bttools.m`.
 
 ## Running
 
@@ -15,7 +15,7 @@ MATLAB functions for benefit transfer: relative transfer errors (`TEMatrix`) and
 
       matlab -batch "addpath('<BTtools>'); addpath(genpath('<Tools>')); my_script"
 
-- Tests (about 10 s, exit code 1 if a check fails): `matlab -batch "run('<BTtools>/tests/run_all_tests.m')"`. Run them after every change to an `.m` file and add a check for every defect you fix.
+- Tests (about 10 s, exit code 1 if a check fails): `matlab -batch "run('<BTtools>/tests/run_BTtools_tests.m')"`. Run them after every change to an `.m` file and add a check for every defect you fix.
 - `MTL` prints about 40 lines per call (diagnostics and iterations of `fmincon`); use `[txt,mtl] = evalc('MTL(M,E)')` to keep them off the screen, or pass your own `fmincon` options as the seventh argument.
 - The convolutions test is slow: two comparisons of `no^2` pairs for every step of size `delta`. Start it from the z-test result (`mtl0`) and choose `no` and `delta` with the time in mind; the complete `BT_demo` takes about 10 minutes.
 - `MTL` resets the global random number stream on every call (`rng(179424673)`) and changes the display format. If your own code draws random numbers around calls of `MTL`, save `rng` before the call and restore it after.

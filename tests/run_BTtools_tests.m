@@ -1,7 +1,7 @@
-function run_all_tests
-% RUN_ALL_TESTS  Runs every test_*.m in this folder and stops with an error if any fails.
+function run_BTtools_tests
+% RUN_BTTOOLS_TESTS  Runs every test_*.m in this folder and stops with an error if any fails.
 %
-%   matlab -batch "run('tests/run_all_tests.m')"      (from the BTtools folder)
+%   matlab -batch "run('tests/run_BTtools_tests.m')"      (from the BTtools folder)
 %
 % The tests need the Tools library (https://github.com/czaj/Tools) on the MATLAB path.
 % If it is not there, a folder named Tools next to the BTtools folder is used.

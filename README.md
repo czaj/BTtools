@@ -131,7 +131,7 @@ The value of country 1 overstates that of country 2 by 49.8% (20.5% after the in
 
 ## Tests
 
-    matlab -batch "run('<path>/BTtools/tests/run_all_tests.m')"
+    matlab -batch "run('<path>/BTtools/tests/run_BTtools_tests.m')"
 
 runs `tests/test_bttools.m` (about 10 s) and ends with an error if a check fails. The test compares every call form of `TEMatrix` with the definition, `MTL` and `MTLMatrix` with the closed form given above, and the convolutions test with its defining property. It needs Tools on the path or in a folder `Tools` next to `BTtools`.
 
