@@ -1,0 +1,77 @@
+function test_bttools
+% TEST_BTTOOLS  Self-contained checks of TEMatrix, MTL and MTLMatrix (about 10 s).
+%
+% Transfer errors are compared with their definition; the minimum tolerance level of the
+% two one-sided z-tests (TOSZ) with its closed form
+%     MTL = ( |m1 - m2| + z(0.95) * sqrt(s1^2 + s2^2) ) / m2 ,
+% the smallest t for which the 90% confidence interval of m1 - m2 lies inside
+% [-t*m2, t*m2] (m1 transferred, m2 observed, m2 > 0); the convolutions test (TOSC) with
+% its defining property, recomputed on the same draws.
+
+V1 = [34; 22.7; 36.4; 20];  S1 = [1.6; 1.55; 1.35; 0.77];    % 4 study sites: values, standard errors
+V2 = [30 25 40];            S2 = [2 1.5 1.8];                % 3 policy sites
+INC1 = [20; 25; 30; 35];    INC2 = [22 28 40];  el = 0.7;
+F = (INC2./INC1).^el;                                        % income adjustment, 4-by-3
+same = @(A,B,tol) isequal(size(A),size(B)) && max(abs(A(:) - B(:))) < tol;
+
+%% TEMatrix: TE(i,j) = (V1(i)*F(i,j) - V2(j))/V2(j)
+assert(same(TEMatrix(V1),(V1 - V1')./V1',1e-12),'TEMatrix(V1)');
+assert(same(TEMatrix(V1,V2),(V1 - V2)./V2,1e-12),'TEMatrix(V1,V2)');
+assert(same(TEMatrix(V1,V1),zeros(4,1),1e-12),'TEMatrix with two columns works element by element');
+assert(same(TEMatrix(V1,INC1,el),(V1.*(INC1'./INC1).^el - V1')./V1',1e-12),'TEMatrix(V1,INC1,el)');
+assert(same(TEMatrix(V1,V2,INC2./INC1,el),(V1.*F - V2)./V2,1e-12),'TEMatrix(V1,V2,INCmtx,el)');
+assert(same(TEMatrix(V1,V2,INC1,INC2,el),(V1.*F - V2)./V2,1e-12),'TEMatrix(V1,V2,INC1,INC2,el)');
+assert(same(TEMatrix(V1,V2,INC1',INC2',el),(V1.*F - V2)./V2,1e-12),'TEMatrix: income vectors in the other orientation');
+assert(same(TEMatrix(V1.*ones(1,3),ones(4,1).*V2,INC1,INC2,el),(V1.*F - V2)./V2,1e-12),'TEMatrix with matrices');
+assert(same(quiet(@() TEMatrix(V1',ones(4,1).*V2)),(V1 - V2)./V2,1e-12),'TEMatrix(row,matrix)');
+
+%% MTL, two one-sided z-tests
+z = norminv(0.95);
+closed = @(m1,s1,m2,s2) (abs(m1 - m2) + z*sqrt(s1.^2 + s2.^2))./m2;
+m = quiet(@() MTL([34 30],diag([1.6 2].^2)));
+assert(abs(m - closed(34,1.6,30,2)) < 1e-6,'MTL against the closed form');
+assert(abs(quiet(@() MTL([26 30],diag([1.6 2].^2))) - closed(26,1.6,30,2)) < 1e-6,'MTL, transferred value below the observed one');
+assert(abs(quiet(@() MTL([34 30],diag([1.6 2].^2),2)) - m) < 1e-6,'MTL does not depend on the starting value');
+assert(abs(quiet(@() MTL([34;30],diag([1.6 2].^2))) - m) < 1e-6,'MTL with a column vector of means');
+assert(abs(quiet(@() MTL([34 30],[1.6^2 1; 1 2^2])) - m) < 1e-6,'the covariance does not enter the z-tests');
+[m2,x] = quiet2(@() MTL([34 30],diag([1.6 2].^2)));
+assert(abs(m2 - m) < 1e-12 && abs(x*abs(34 - 30)/30 - m) < 1e-9,'MTL: mtl = mtl0*x');
+assert(abs(quiet(@() MTL([34 30],diag([1.6 2].^2),[],0,[],[],optimoptions('fmincon','Display','off'))) - m) < 1e-5,'MTL with own fmincon options');
+
+%% MTLMatrix
+M = quiet(@() MTLMatrix(V1,S1,V2,S2));
+assert(same(M,closed(V1,S1,V2,S2),1e-6),'MTLMatrix(v1,s1,v2,s2)');
+assert(same(quiet(@() MTLMatrix(V1',S1',V2,S2)),M,1e-12),'MTLMatrix with v1 as a row');
+Mi = quiet(@() MTLMatrix(V1,S1,V2,S2,INC1,INC2,el));
+assert(same(Mi,closed(V1.*F,S1.*F,V2,S2),1e-6),'MTLMatrix with incomes');
+assert(same(quiet(@() MTLMatrix(V1,S1,V2,S2,INC2./INC1,el)),Mi,1e-12),'MTLMatrix with a matrix of income ratios');
+assert(same(quiet(@() MTLMatrix(V1,S1,V2,S2,INC1',INC2',el)),Mi,1e-12),'MTLMatrix: income vectors in the other orientation');
+Ms = quiet(@() MTLMatrix(V1,S1));
+off = ~eye(4); C = closed(V1,S1,V1',S1');
+assert(max(abs(Ms(off) - C(off))) < 1e-6,'MTLMatrix(v1,s1), transfers between different sites');
+
+%% demo data: values stored with the package in 2016
+D = load(fullfile(fileparts(fileparts(mfilename('fullpath'))),'BT_demo_data.mat'));
+assert(same(TEMatrix(D.B1),(D.B1 - D.B1')./D.B1',1e-12),'demo data: transfer errors');
+m = quiet(@() MTL([D.B1(1),D.B1(2)],diag([D.S1(1),D.S1(2)].^2)));
+assert(abs(m - D.EQ1min_tosz(1,2)) < 1e-8,'demo data: stored TOSZ minimum tolerance level');
+
+%% MTL, two one-sided convolutions tests (small number of draws to keep it fast)
+Mx = [34 30]; Ex = diag([1.6 2].^2); no = 500; delta = 1e-2; m0 = closed(34,1.6,30,2);
+[m,x] = quiet2(@() MTL(Mx,Ex,m0,1,no,delta));
+rng(179424673); V = mvnrnd(Mx,Ex,no); V(V < 0) = 0;         % the draws MTL used
+p = @(t) max(mean(mean((V(:,2) - t*Mx(2)) > V(:,1)')),mean(mean(V(:,1) > (V(:,2) + t*Mx(2))')));
+eq = @(t) p(t) <= 0.05;                                      % equivalence at tolerance t
+assert(eq(m) ~= eq(m - delta) || eq(m) ~= eq(m + delta),'TOSC: the result is at the boundary of the equivalence region');
+assert(abs(m - m0) < 0.05,'TOSC close to TOSZ for normal distributions');
+assert(abs(x - m/m0) < 1e-12,'TOSC: second output');
+end
+
+%% ------------------------------------------------------------------ helpers
+function out = quiet(f) %#ok<INUSD>
+[~,out] = evalc('f()');                                     % keeps the optimisation output off the screen
+end
+
+function [a,b] = quiet2(f) %#ok<INUSD>
+[~,a,b] = evalc('f()');
+end
