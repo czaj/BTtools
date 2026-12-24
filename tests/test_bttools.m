@@ -83,6 +83,15 @@ for tosc = [0 1]
     end
     assert(strcmp(id,'MTL:nonPositiveMean'),'MTL with a non-positive observed mean');
 end
+
+%% NaN or Inf in the inputs and a negative step (the search of the convolutions test would not end)
+assert(strcmp(errid(@() MTL([NaN 30],Ex)),'MTL:notFinite'),'MTL with a NaN mean');
+assert(strcmp(errid(@() MTL([34 30],[NaN 0; 0 4])),'MTL:notFinite'),'MTL with a NaN variance');
+assert(abs(quiet(@() MTL(Mx,Ex,NaN)) - m0) < 1e-6,'MTL: a NaN starting value is replaced by the default one');
+mn = quiet(@() MTL(Mx,Ex,NaN,1,no,delta));
+assert(eq(mn) && ~eq(mn - delta),'TOSC from the default starting value: smallest equivalent value on the grid');
+assert(strcmp(errid(@() MTL([Inf 30],Ex,0.3,1,no,delta)),'MTL:notFinite'),'TOSC with an infinite mean');
+assert(strcmp(errid(@() MTL(Mx,Ex,0.3,1,no,-delta)),'MTL:delta'),'TOSC with a negative step');
 end
 
 %% ------------------------------------------------------------------ helpers
@@ -92,4 +101,13 @@ end
 
 function [a,b] = quiet2(f) %#ok<INUSD>
 [~,a,b] = evalc('f()');
+end
+
+function id = errid(f) %#ok<INUSD>
+id = '(no error)';                                          % identifier of the error that f() raises
+try
+    evalc('f()');
+catch problem
+    id = problem.identifier;
+end
 end

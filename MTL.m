@@ -35,7 +35,9 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 % OUTPUT:  mtl - minimum tolerance level, as a share of the observed mean M(2)
 %          x - mtl/mtl0
 %
-%          The observed mean M(2) must be positive.
+%          The observed mean M(2) must be positive, M and E finite and
+%          delta positive (errors otherwise); a starting value that is
+%          not a positive finite number is replaced by the default one.
 %
 % NOTE:    the seed of the global random number stream is reset on every
 %          call (rng(179424673)), so that the draws are the same each time
@@ -77,6 +79,9 @@ if iscolumn(M)
 end
 if M(2) <= 0 % the tolerance is a share of the observed mean
     error('MTL:nonPositiveMean','The observed mean M(2) must be positive: the tolerance level is expressed as a share of it')
+end
+if ~all(isfinite(M(:))) || ~all(isfinite(E(:))) % with NaN or Inf the search of the convolutions test would not end
+    error('MTL:notFinite','The means M and the covariance matrix E must be finite numbers (no NaN or Inf)')
 end
 if nargin < 7
     OptimOpt = optimoptions('fmincon');
@@ -137,7 +142,7 @@ elseif TOSC == 1
     cprintf(rgb('Black'),'\nUsing iterative optimization method (TOSC) \n');
 end
 
-if isempty(mtl0) || ~isreal(mtl0) || mtl0 <= 0 % mtl0 not specified
+if isempty(mtl0) || ~isreal(mtl0) || mtl0 <= 0 || ~isfinite(mtl0) % mtl0 not specified (or NaN, Inf)
     if mtl0 <= 0 
         cprintf(rgb('DarkOrange'),'Warning - mtl0 must be > 0 \n');
     end
@@ -169,6 +174,8 @@ elseif TOSC == 1
     if isempty(delta) || delta == 0 % delta not specified
         cprintf(rgb('DarkOrange'),'Assuming delta = 0.000001 \n');
         delta = 1e-6;
+    elseif ~(delta > 0) || ~isfinite(delta) % a negative step moves away from the boundary and the search does not end
+        error('MTL:delta','The step delta of the convolutions search must be a positive number')
     else
         cprintf(rgb('Black'),'Using delta = %1f \n', delta);
     end  
