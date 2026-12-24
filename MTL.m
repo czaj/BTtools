@@ -17,14 +17,26 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 % INPUT:   M - vector of means of the 2 distributions
 %              (transferred, observed)
 %          E - covariance matrix of the 2 distributions
-%              (transferred, observed)
-%          (some transformation can be necessary, see line 149, 
-%           otherwise multivariate normal distribution is assumed)
-%          mtl0 - starting value
+%              (transferred, observed); the two distributions are treated
+%              as independent: only the variances E(1,1), E(2,2) enter the
+%              z-tests, and the convolutions test compares every draw of
+%              one distribution with every draw of the other
+%          (with TOSC = 1 the draws are normal with negative values set
+%           to 0 (spike at zero); for other distributions change the lines
+%           that follow 'V = mvnrnd(M,E,no)' below)
+%          mtl0 - starting value (optional; default: the absolute relative
+%                 transfer error, abs(M(1)-M(2))/M(2))
 %          TOSC - 1 if iterative optimization, fmincon otherwise
 %          no - the no. of draws to use (optional, grid search only)
 %          delta - step for determining the minimum and the tolerance level 
 %          (optional, grid search only)
+%          optimopt - options for fmincon (optional, TOSC = 0 only)
+%
+% OUTPUT:  mtl - minimum tolerance level, as a share of the observed mean M(2)
+%          x - mtl/mtl0
+%
+% NOTE:    the seed of the global random number stream is reset on every
+%          call (rng(179424673)), so that the draws are the same each time
 % 
 % LITERATURE:
 %
@@ -56,7 +68,7 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 rng(179424673);
 
 if nargin < 2 % check no. of inputs
-    error('Too few input arguments)')    
+    error('Too few input arguments')    
 end
 if iscolumn(M)
     M = M'; % the means are used as a row vector
