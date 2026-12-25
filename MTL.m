@@ -24,7 +24,9 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 %              one distribution with every draw of the other
 %          (with TOSC = 1 the draws are normal with negative values set
 %           to 0 (spike at zero); for other distributions change the lines
-%           that follow 'V = mvnrnd(M,E,no)' below)
+%           that follow 'V = mvnrnd(M,E,no)' below and replace M there by
+%           the means of the new distributions, because the tolerance is a
+%           share of M(2); see the line for lognormal WTP)
 %          mtl0 - starting value (optional; default: the absolute relative
 %                 transfer error, abs(M(1)-M(2))/M(2))
 %          TOSC - 1 if iterative optimization, fmincon otherwise
@@ -199,8 +201,9 @@ elseif TOSC == 1
     V(V(:,1)<0,1) = 0; 
     V(V(:,2)<0,2) = 0;
        
-    % lognormal - means of the underlying normal are provided
-    % V = exp(V); 
+    % lognormal - means of the underlying normal are provided; use this line instead of the two lines of the spike.
+    % The tolerance is a share of the observed mean M(2), so M must become the means of the transformed distributions
+    % V = exp(V); M = exp(M + diag(E)'/2);
     
     % etc.
 

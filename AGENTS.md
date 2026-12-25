@@ -5,7 +5,7 @@ MATLAB functions for benefit transfer: relative transfer errors (`TEMatrix`) and
 ## Files
 
 - `TEMatrix.m`: `TE = TEMatrix(V1,...)`, relative transfer errors, optionally with income adjustment. Needs no MATLAB toolbox (Tools only for its warnings).
-- `MTL.m`: `[mtl,x] = MTL(M,E,mtl0,TOSC,no,delta,optimopt)` for one pair of values. `TOSC = 0` (default): two one-sided z-tests, solved with `fmincon`, whose result is replaced by the closed form (below) when it stopped elsewhere; `TOSC = 1`: two one-sided convolutions tests on simulated draws.
+- `MTL.m`: `[mtl,x] = MTL(M,E,mtl0,TOSC,no,delta,optimopt)` for one pair of values. `TOSC = 0` (default): two one-sided z-tests, solved with `fmincon`, whose result is replaced by the closed form (below) when it stopped elsewhere; `TOSC = 1`: two one-sided convolutions tests on simulated draws. For other than normal distributions the lines after `V = mvnrnd(M,E,no)` have to be changed, and `M` with them (the comments there show it for lognormal WTP).
 - `MTLMatrix.m`: `MTL` (z-tests) for every pair of two sets of values.
 - `BT_demo.m`, `BT_demo_data.mat`: nine countries, two programmes; the `.mat` file also holds the results obtained in 2016. `tests/`: `run_BTtools_tests.m`, `test_bttools.m`.
 

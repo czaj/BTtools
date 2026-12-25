@@ -102,6 +102,18 @@ mn = quiet(@() MTL(Mx,Ex,NaN,1,no,delta));
 assert(eq(mn) && ~eq(mn - delta),'TOSC from the default starting value: smallest equivalent value on the grid');
 assert(strcmp(errid(@() MTL([Inf 30],Ex,0.3,1,no,delta)),'MTL:notFinite'),'TOSC with an infinite mean');
 assert(strcmp(errid(@() MTL(Mx,Ex,0.3,1,no,-delta)),'MTL:delta'),'TOSC with a negative step');
+
+%% the line for lognormal WTP that the comments of MTL.m offer: the tolerance is a share of the observed mean WTP
+src = strrep(fileread(which('MTL')),'% V = exp(V); M =','V = exp(V); M =');
+src = strrep(strrep(src,'V(V(:,1)<0,1) = 0;',''),'V(V(:,2)<0,2) = 0;','');   % without the spike at zero
+tdir = tempname; mkdir(tdir); cleanup = onCleanup(@() rmpathdir(tdir));
+fid = fopen(fullfile(tdir,'MTL_lognormal.m'),'w'); fwrite(fid,src); fclose(fid); addpath(tdir);
+Ml = [3 3.2]; El = diag([0.05 0.1].^2);                      % mean and variance of log(WTP)
+m = quiet(@() MTL_lognormal(Ml,El,0.3,1,no,1e-3));
+rng(179424673); V = exp(mvnrnd(Ml,El,no)); D = V(:,1) - V(:,2)';
+p = @(t) max(mean(D(:) > t),mean(D(:) < -t));               % t in money
+t = @(k) (m + k*1e-3)*exp(Ml(2) + El(2,2)/2);               % k steps from the result
+assert((p(t(0)) <= 0.05) ~= (p(t(-1)) <= 0.05) || (p(t(0)) <= 0.05) ~= (p(t(1)) <= 0.05),'the lognormal variant of the convolutions test');
 end
 
 %% ------------------------------------------------------------------ helpers
@@ -111,6 +123,11 @@ end
 
 function [a,b] = quiet2(f) %#ok<INUSD>
 [~,a,b] = evalc('f()');
+end
+
+function rmpathdir(folder)
+rmpath(folder);
+[~,~] = rmdir(folder,'s');
 end
 
 function id = errid(f) %#ok<INUSD>
