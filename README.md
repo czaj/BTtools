@@ -58,7 +58,7 @@ Things to know:
 - The convolutions search stops at the first value on the other side of the 5% boundary: started below the minimum tolerance level it returns the smallest equivalent value on the grid of step `delta`; started above it, the value one step below.
 - Every call resets the global random number stream (`rng(179424673)`), so that the draws are the same each time, and sets the display format to `short g`, `compact`.
 - A z-tests call prints about 40 lines (diagnostics and iterations of `fmincon`), a convolutions call 4.
-- The convolutions search is slow for many draws and a small step: every step compares all pairs of draws twice (about a third of a second with 10,000 draws), and the number of steps is the distance from the starting value to the result divided by `delta`. With the settings of `BT_demo` (10,000 draws, step 0.0001, start at the z-test result) the 72 calls need 8 to 132 steps, 3 to 46 seconds each (7 seconds in the median).
+- The convolutions search is slow for many draws and a small step: every step compares all pairs of draws twice (about a third of a second with 10,000 draws), and the number of steps is the distance from the starting value to the result divided by `delta`. With the settings of `BT_demo` (10,000 draws, step 0.0001, start at the z-test result) the 72 calls need 8 to 132 steps, 3 to 46 seconds each (7 seconds in the median). With the default settings (1000 draws, step 1e-6, start at the transfer error) a call typically needs more than 100,000 steps, 10 minutes or longer (14 minutes for the pair of the example below), and prints nothing during the search. Give the z-test result as `mtl0` and a step of 1e-3 or 1e-4 instead.
 - A starting value that is `NaN`, `Inf` or not positive is replaced by the default one.
 - Results of version 1.0.0 and earlier: `MTL` returned the value at which `fmincon` stopped. A few standard errors away from the solution both constraints are flat, and it could stop there, often at 0.1 or 0.0002. Compare z-test levels with the formula above if they were computed with a starting value `mtl0`, from standard errors below about 1% of the observed mean, or for two values that are equal up to rounding (the last two also with `MTLMatrix`). The line for lognormal WTP that the comments of `MTL.m` offered did not change `M`: levels obtained with it are too high by the factor `exp(M(2) + E(2,2)/2)/M(2)`.
 
@@ -75,7 +75,7 @@ Calculate Minimum Tolerance Levels (element-wise operation to two arrays with im
 | `MTLMatrix(v1,s1,v2,s2,INCmtx,el)` | with a matrix of income ratios |
 | `MTLMatrix(v1,s1,v2,s2,INC1,INC2,el)` | with the incomes of the study sites and of the policy sites |
 
-Rows and columns are as in `TEMatrix`. The income adjustment multiplies the transferred value and its standard error by the same factor. The z-tests are used. Every observed value must be positive: one that is not stops the whole call (`MTL:nonPositiveMean`).
+Rows and columns are as in `TEMatrix`. The income adjustment multiplies the transferred value and its standard error by the same factor. The z-tests are used. Two different sites with exactly equal (income-adjusted) values also get 0, not only the diagonal; the formula above gives their tolerance level. Every observed value must be positive: one that is not stops the whole call (`MTL:nonPositiveMean`).
 
 ## Requirements
 

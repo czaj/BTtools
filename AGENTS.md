@@ -17,7 +17,7 @@ MATLAB functions for benefit transfer: relative transfer errors (`TEMatrix`) and
 
 - Tests (about 10 s, exit code 1 if a check fails): `matlab -batch "run('<BTtools>/tests/run_BTtools_tests.m')"`. Run them after every change to an `.m` file and add a check for every defect you fix.
 - `MTL` prints about 40 lines per call (diagnostics and iterations of `fmincon`); use `[txt,mtl] = evalc('MTL(M,E)')` to keep them off the screen, or pass your own `fmincon` options as the seventh argument.
-- The convolutions test is slow: two comparisons of `no^2` pairs for every step of size `delta`. Start it from the z-test result (`mtl0`) and choose `no` and `delta` with the time in mind; the complete `BT_demo` takes about 10 minutes.
+- The convolutions test is slow: two comparisons of `no^2` pairs for every step of size `delta`. Start it from the z-test result (`mtl0`) and choose `no` and `delta` with the time in mind; the complete `BT_demo` takes about 10 minutes. The call with the default settings, `MTL(M,E,[],1)`, typically runs for 10 minutes or longer without any output: it does not hang.
 - `MTL` resets the global random number stream on every call (`rng(179424673)`) and changes the display format. If your own code draws random numbers around calls of `MTL`, save `rng` before the call and restore it after.
 
 ## What the numbers mean
@@ -25,7 +25,7 @@ MATLAB functions for benefit transfer: relative transfer errors (`TEMatrix`) and
 - `TE(i,j) = (V1(i)*(INC2(j)/INC1(i))^el - V2(j))/V2(j)`: value of site `i` (row, transferred from) used for site `j` (column, observed), as a signed share of the observed value. Not in percent, not in absolute value.
 - `MTL` is the smallest tolerance `t` for which the hypothesis `abs(transferred - observed) >= t*observed` is rejected by both one-sided tests at the 5% level. With the z-tests it equals `(abs(m1 - m2) + norminv(0.95)*sqrt(s1^2 + s2^2))/m2`; use this closed form to check a result.
 - The two values are treated as independent: the covariance `E(1,2)` does not enter.
-- With exactly equal means and no starting value the z-tests version of `MTL` returns 0 (the diagonal of `MTLMatrix(v1,s1)`); this is a convention for a transfer of a site to itself, not the tolerance implied by the formula. The observed mean `M(2)` must be positive (`MTL:nonPositiveMean` otherwise), the means and the variances free of `NaN` and `Inf` (`MTL:notFinite`) and the step `delta` positive (`MTL:delta`): without these errors the convolutions search would never end. The number of draws must be a positive integer (`MTL:draws`).
+- With exactly equal means and no starting value the z-tests version of `MTL` returns 0 (the diagonal of `MTLMatrix(v1,s1)`, and every other pair of exactly equal values); this is a convention for a transfer of a site to itself, not the tolerance implied by the formula. The observed mean `M(2)` must be positive (`MTL:nonPositiveMean` otherwise), the means and the variances free of `NaN` and `Inf` (`MTL:notFinite`) and the step `delta` positive (`MTL:delta`): without these errors the convolutions search would never end. The number of draws must be a positive integer (`MTL:draws`).
 
 ## Conventions of the owner
 
