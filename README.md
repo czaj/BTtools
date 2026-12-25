@@ -41,14 +41,14 @@ Equivalence is defined in accordance with Kristofersson and Navrud (2005). The o
 |---|---|
 | `M` | the two means, `[transferred observed]`; the observed mean must be positive; `NaN` or `Inf` in the means or the variances stops with an error |
 | `E` | their 2-by-2 covariance matrix; for two independent estimates `diag([se1 se2].^2)` |
-| `mtl0` | starting value (default: the absolute relative transfer error) |
+| `mtl0` | starting value (default: the absolute relative transfer error); the result of the z-tests does not depend on it |
 | `TOSC` | 0 (default): z-tests, solved with `fmincon`; 1: convolutions tests |
 | `no`, `delta` | convolutions tests only: number of draws (default 1000) and step of the search (default 1e-6, must be positive) |
 | `optimopt` | z-tests only: your own options for `fmincon` |
 
 The null hypothesis is that the two values differ by at least the tolerance, `abs(WTP_transferred - WTP_observed) >= t*WTP_observed`. They are equivalent at tolerance `t` if both one-sided tests reject at the 5% level. `mtl` is the smallest such `t`, as a share of the observed value; `x` is `mtl/mtl0`.
 
-- z-tests: the difference is normal with mean `M(1) - M(2)` and variance `E(1,1) + E(2,2)`, so that `mtl = (abs(M(1) - M(2)) + 1.645*sqrt(E(1,1) + E(2,2)))/M(2)` (for a positive `M(2)`).
+- z-tests: the difference is normal with mean `M(1) - M(2)` and variance `E(1,1) + E(2,2)`, so that `mtl = (abs(M(1) - M(2)) + 1.645*sqrt(E(1,1) + E(2,2)))/M(2)` (for a positive `M(2)`). The result of `fmincon` is compared with this formula; if the two differ by more than 1e-6 of the value, that of the formula is returned and a line of the output says so.
 - convolutions tests: `no` values are drawn from each distribution, every draw of one is compared with every draw of the other, and `t` is moved in steps of `delta` from `mtl0` until the larger of the two one-sided probabilities crosses 0.05. As shipped, the draws are normal with negative values set to zero; for other distributions change the lines after `V = mvnrnd(M,E,no)` in `MTL.m`.
 
 Things to know:
@@ -60,6 +60,7 @@ Things to know:
 - A z-tests call prints about 40 lines (diagnostics and iterations of `fmincon`), a convolutions call 4.
 - The convolutions search is slow for many draws and a small step: every step compares all pairs of draws twice (about a third of a second with 10,000 draws), and the number of steps is the distance from the starting value to the result divided by `delta`. With the settings of `BT_demo` (10,000 draws, step 0.0001, start at the z-test result) the 72 calls need 8 to 132 steps, 3 to 46 seconds each (7 seconds in the median).
 - A starting value that is `NaN`, `Inf` or not positive is replaced by the default one.
+- Results of version 1.0.0 and earlier: `MTL` returned the value at which `fmincon` stopped. A few standard errors away from the solution both constraints are flat, and it could stop there, often at 0.1 or 0.0002. Compare z-test levels with the formula above if they were computed with a starting value `mtl0`, from standard errors below about 1% of the observed mean, or for two values that are equal up to rounding (the last two also with `MTLMatrix`).
 
 ## MTLMatrix (Minimum Tolerance Level Matrix)
 
@@ -78,7 +79,7 @@ Rows and columns are as in `TEMatrix`. The income adjustment multiplies the tran
 
 ## Requirements
 
-- MATLAB with the Optimization Toolbox (`fmincon`) and the Statistics and Machine Learning Toolbox (`cdf`, `mvnrnd`) for `MTL` and `MTLMatrix`. Tested with R2026b.
+- MATLAB with the Optimization Toolbox (`fmincon`) and the Statistics and Machine Learning Toolbox (`cdf`, `norminv`, `mvnrnd`) for `MTL` and `MTLMatrix`. Tested with R2026b.
 - The [Tools](https://github.com/czaj/Tools) library: `cprintf`, `rgb` (messages) and `outputf` (iteration output of `MTL`).
 
 ## Installation

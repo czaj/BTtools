@@ -10,7 +10,8 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 %          given the specified tolerance level. 
 % 
 % TESTS:   For normally (or assymthotically normally) distributed WTP - 
-%          two one sided z-tests are used (using constrained optimization). 
+%          two one sided z-tests are used (using constrained optimization;
+%          the exact solution is returned if it stops somewhere else).
 %          For other distributions - two one sided convolutions tests are
 %          used (using 'manual' iterative optimization procedure) 
 % 
@@ -163,6 +164,14 @@ if TOSC == 0 % use this for normal distributions only
 
     % call the optimization solver
     [x,mtl] = fmincon(f,x0,[],[],[],[],0,[],cons,OptimOpt); % define cons. and lower bound   
+
+    % compare with the exact solution of this problem: a few s.e. away from it both constraints are flat, and fmincon may stop anywhere there
+    t = (abs(M(1) - M(2)) + norminv(0.95)*sqrt(E(1,1) + E(2,2)))/M(2);
+    if mtl0 > 0 && ~(abs(mtl - t) <= 1e-6*t) % mtl0 = 0: equal means and no starting value, the result remains 0
+        cprintf(rgb('DarkOrange'),'fmincon stopped at %.8g - returning the exact solution, %.8g \n', mtl, t);
+        mtl = t;
+        x = mtl/mtl0;
+    end
     
 elseif TOSC == 1
 

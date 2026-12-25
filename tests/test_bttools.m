@@ -38,6 +38,10 @@ m = quiet(@() MTL([34 30],diag([1.6 2].^2)));
 assert(abs(m - closed(34,1.6,30,2)) < 1e-6,'MTL against the closed form');
 assert(abs(quiet(@() MTL([26 30],diag([1.6 2].^2))) - closed(26,1.6,30,2)) < 1e-6,'MTL, transferred value below the observed one');
 assert(abs(quiet(@() MTL([34 30],diag([1.6 2].^2),2)) - m) < 1e-6,'MTL does not depend on the starting value');
+for st = [0.2 2 10]                                          % many s.e. from the solution the constraints of fmincon are flat
+    [ms,x] = quiet2(@() MTL([50 20],diag([2 1].^2),st));
+    assert(abs(ms - closed(50,2,20,1)) < 1e-6 && abs(x*st - ms) < 1e-9,'MTL does not depend on the starting value: values far apart');
+end
 assert(abs(quiet(@() MTL([34;30],diag([1.6 2].^2))) - m) < 1e-6,'MTL with a column vector of means');
 assert(abs(quiet(@() MTL([34 30],[1.6^2 1; 1 2^2])) - m) < 1e-6,'the covariance does not enter the z-tests');
 [m2,x] = quiet2(@() MTL([34 30],diag([1.6 2].^2)));
@@ -58,6 +62,9 @@ assert(same(quiet(@() MTLMatrix(V1,S1,30,2)),closed(V1,S1,30,2),1e-6),'MTLMatrix
 Ms = quiet(@() MTLMatrix(V1,S1));
 off = ~eye(4); C = closed(V1,S1,V1',S1');
 assert(max(abs(Ms(off) - C(off))) < 1e-6,'MTLMatrix(v1,s1), transfers between different sites');
+Vp = [100; 101; 102.3; 99.2]; Sp = [0.07; 0.06; 0.08; 0.05]; % standard errors of less than 0.1% of the values
+Ms = quiet(@() MTLMatrix(Vp,Sp)); C = closed(Vp,Sp,Vp',Sp');
+assert(max(abs(Ms(off) - C(off))) < 1e-6 && all(diag(Ms) == 0),'MTLMatrix with very precise estimates');
 
 %% demo data: values stored with the package in 2016
 D = load(fullfile(fileparts(fileparts(mfilename('fullpath'))),'BT_demo_data.mat'));
