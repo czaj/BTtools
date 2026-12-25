@@ -103,6 +103,11 @@ assert(eq(mn) && ~eq(mn - delta),'TOSC from the default starting value: smallest
 assert(strcmp(errid(@() MTL([Inf 30],Ex,0.3,1,no,delta)),'MTL:notFinite'),'TOSC with an infinite mean');
 assert(strcmp(errid(@() MTL(Mx,Ex,0.3,1,no,-delta)),'MTL:delta'),'TOSC with a negative step');
 
+%% the number of draws must be a positive integer (a negative one returned the starting value)
+for wrong = [-5 2.5 NaN]
+    assert(strcmp(errid(@() MTL(Mx,Ex,0.3,1,wrong,delta)),'MTL:draws'),'TOSC with a number of draws that is not a positive integer');
+end
+
 %% the line for lognormal WTP that the comments of MTL.m offer: the tolerance is a share of the observed mean WTP
 src = strrep(fileread(which('MTL')),'% V = exp(V); M =','V = exp(V); M =');
 src = strrep(strrep(src,'V(V(:,1)<0,1) = 0;',''),'V(V(:,2)<0,2) = 0;','');   % without the spike at zero

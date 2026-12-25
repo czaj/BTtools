@@ -43,7 +43,7 @@ Equivalence is defined in accordance with Kristofersson and Navrud (2005). The o
 | `E` | their 2-by-2 covariance matrix; for two independent estimates `diag([se1 se2].^2)` |
 | `mtl0` | starting value (default: the absolute relative transfer error); the result of the z-tests does not depend on it |
 | `TOSC` | 0 (default): z-tests, solved with `fmincon`; 1: convolutions tests |
-| `no`, `delta` | convolutions tests only: number of draws (default 1000) and step of the search (default 1e-6, must be positive) |
+| `no`, `delta` | convolutions tests only: number of draws (default 1000, must be a positive integer) and step of the search (default 1e-6, must be positive) |
 | `optimopt` | z-tests only: your own options for `fmincon` |
 
 The null hypothesis is that the two values differ by at least the tolerance, `abs(WTP_transferred - WTP_observed) >= t*WTP_observed`. They are equivalent at tolerance `t` if both one-sided tests reject at the 5% level. `mtl` is the smallest such `t`, as a share of the observed value; `x` is `mtl/mtl0`.

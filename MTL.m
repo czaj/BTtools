@@ -39,9 +39,9 @@ function [mtl, x] = MTL(M,E,varargin) % mtl0, TOSC,no,delta,optimopt
 %          x - mtl/mtl0
 %
 %          The observed mean M(2) must be positive, the means and the
-%          variances finite and delta positive (errors otherwise); a
-%          starting value that is not a positive finite number is replaced
-%          by the default one.
+%          variances finite, delta positive and the no. of draws a positive
+%          integer (errors otherwise); a starting value that is not a
+%          positive finite number is replaced by the default one.
 %
 % NOTE:    the seed of the global random number stream is reset on every
 %          call (rng(179424673)), so that the draws are the same each time
@@ -180,6 +180,8 @@ elseif TOSC == 1
     if isempty(no) || no == 0 % the no. of draws not specified
         cprintf(rgb('DarkOrange'),'Assuming 1000 draws \n');
         no = 1e3;
+    elseif ~(no > 0) || ~isfinite(no) || no ~= fix(no) % with a negative number mvnrnd returns no draws and the starting value would be the result
+        error('MTL:draws','The number of draws must be a positive integer')
     else
         cprintf(rgb('Black'),'Using %1d draws \n', no);
     end
