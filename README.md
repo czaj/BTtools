@@ -160,4 +160,4 @@ Mikołaj Czajkowski. *BTtools: transfer errors and equivalence testing for benef
 
 For the equivalence criterion in `MTL` and `MTLMatrix`, cite Kristofersson & Navrud (2005), *Validity tests of benefit transfer – are we performing the wrong tests?* For the empirical convolution comparison, cite Poe, Giraud & Loomis (2005), *Computational methods for measuring the difference of empirical distributions*. `TEMatrix` reports the relative transfer error for each pair of values.
 
-Changes since the last release: [CHANGELOG.md](CHANGELOG.md).
+Changes between the releases: [CHANGELOG.md](CHANGELOG.md).
